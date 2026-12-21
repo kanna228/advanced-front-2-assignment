@@ -1,0 +1,51 @@
+{
+  "name": "chronicle-studio-performance",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "dev:baseline": "vite --mode baseline --host 127.0.0.1 --port 5175",
+    "build": "tsc --noEmit && vite build --mode baseline && vite build --mode optimized",
+    "build:profile": "node scripts/build-profile.mjs",
+    "preview": "vite preview --outDir dist/optimized --host 127.0.0.1 --port 4174",
+    "preview:baseline": "vite preview --mode baseline --outDir dist/baseline --host 127.0.0.1 --port 4175",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "check": "npm run lint && npm test && npm run build",
+    "measure": "node scripts/measure.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "bundles": "node scripts/bundles.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "format": "prettier --write src scripts vite.config.ts eslint.config.js tsconfig.json package.json",
+    "format:check": "prettier --check src scripts vite.config.ts eslint.config.js tsconfig.json package.json",
+    "capture:devtools": "node scripts/capture-devtools.mjs",
+    "capture:lighthouse": "node scripts/capture-lighthouse.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.13.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "lighthouse": "^13.0.0",
+    "playwright": "^1.57.0",
+    "prettier": "^3.10.3",
+    "react-devtools-inline": "^7.0.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

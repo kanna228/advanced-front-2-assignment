@@ -1,0 +1,51 @@
+{
+  "baseline": {
+    "initialJsRawBytes": 743863,
+    "initialJsGzipBytes": 220753,
+    "initialFiles": [
+      "assets/index-Ct2JmCEu.js"
+    ],
+    "chunks": [
+      {
+        "key": "index.html",
+        "file": "assets/index-Ct2JmCEu.js",
+        "bytes": 743863,
+        "isEntry": true,
+        "isDynamicEntry": false,
+        "imports": [],
+        "dynamicImports": []
+      }
+    ]
+  },
+  "optimized": {
+    "initialJsRawBytes": 291382,
+    "initialJsGzipBytes": 90827,
+    "initialFiles": [
+      "assets/index-SMbOX5_w.js"
+    ],
+    "chunks": [
+      {
+        "key": "index.html",
+        "file": "assets/index-SMbOX5_w.js",
+        "bytes": 291382,
+        "isEntry": true,
+        "isDynamicEntry": false,
+        "imports": [],
+        "dynamicImports": [
+          "src/features/analytics/ui/AnalyticsPage.tsx"
+        ]
+      },
+      {
+        "key": "src/features/analytics/ui/AnalyticsPage.tsx",
+        "file": "assets/AnalyticsPage-_b9ZI9KP.js",
+        "bytes": 452327,
+        "isEntry": false,
+        "isDynamicEntry": true,
+        "imports": [
+          "index.html"
+        ],
+        "dynamicImports": []
+      }
+    ]
+  }
+}

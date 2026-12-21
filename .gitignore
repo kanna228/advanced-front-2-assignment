@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.vite/
+work/
+*.cpuprofile
+docs/measurements/*-chrome-trace.json

@@ -1,0 +1,315 @@
+{
+  "environment": {
+    "timestamp": "2026-12-21T14:09:34.939Z",
+    "browser": "159.0.8154.108",
+    "os": "Windows_NT 10.0.19045",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "logicalCpus": 16,
+    "totalMemoryGB": 15.675758361816406,
+    "viewport": "1440x1100",
+    "cpuSlowdown": 4,
+    "runs": 5,
+    "build": "production profiling",
+    "cache": "disabled, fresh context per run",
+    "readyMsCaveat": "Includes Playwright and networkidle overhead; not a web vital."
+  },
+  "summary": {
+    "baseline": {
+      "mountedRows": 3000,
+      "domNodes": 78207,
+      "mountReactMs": 1299.399999499321,
+      "noteReactMs": 497.10000017285347,
+      "noteRowRenders": 3000,
+      "noteDerivations": 2,
+      "selectionRowRenders": 3000,
+      "filterReactMs": 334.39999985694885,
+      "heapBytes": 92830884,
+      "readyMs": 7121.9342999999935
+    },
+    "optimized": {
+      "mountedRows": 12,
+      "domNodes": 531,
+      "mountReactMs": 264.5999999642372,
+      "noteReactMs": 7.200000017881393,
+      "noteRowRenders": 0,
+      "noteDerivations": 0,
+      "selectionRowRenders": 1,
+      "filterReactMs": 24.5,
+      "heapBytes": 6299764,
+      "readyMs": 1305.7860000000219
+    }
+  },
+  "samples": [
+    {
+      "round": 1,
+      "variant": "baseline",
+      "readyMs": 7836.629400000001,
+      "mount": {
+        "rows": 3000,
+        "nodes": 78207,
+        "root": 2278.2999999821186
+      },
+      "note": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 2457.4999999403954
+      },
+      "selection": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 1949.4000000953674
+      },
+      "filter": {
+        "rows": 300,
+        "derivations": 2,
+        "reactMs": 233.09999990463257,
+        "count": "301"
+      },
+      "heapBytes": 92780908
+    },
+    {
+      "round": 1,
+      "variant": "optimized",
+      "readyMs": 1384.1661999999997,
+      "mount": {
+        "rows": 12,
+        "nodes": 531,
+        "root": 272.39999997615814
+      },
+      "note": {
+        "rows": 0,
+        "derivations": 0,
+        "reactMs": 7.200000017881393
+      },
+      "selection": {
+        "rows": 1,
+        "derivations": 0,
+        "reactMs": 13.200000017881393
+      },
+      "filter": {
+        "rows": 12,
+        "derivations": 1,
+        "reactMs": 24.900000035762787,
+        "count": "301"
+      },
+      "heapBytes": 6249164
+    },
+    {
+      "round": 2,
+      "variant": "optimized",
+      "readyMs": 1197.7346000000034,
+      "mount": {
+        "rows": 12,
+        "nodes": 531,
+        "root": 264.5999999642372
+      },
+      "note": {
+        "rows": 0,
+        "derivations": 0,
+        "reactMs": 4.499999970197678
+      },
+      "selection": {
+        "rows": 1,
+        "derivations": 0,
+        "reactMs": 5.800000011920929
+      },
+      "filter": {
+        "rows": 12,
+        "derivations": 1,
+        "reactMs": 24.5,
+        "count": "301"
+      },
+      "heapBytes": 6338300
+    },
+    {
+      "round": 2,
+      "variant": "baseline",
+      "readyMs": 7121.9342999999935,
+      "mount": {
+        "rows": 3000,
+        "nodes": 78207,
+        "root": 1570.400000244379
+      },
+      "note": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 452.19999998807907
+      },
+      "selection": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 2063.2999998629093
+      },
+      "filter": {
+        "rows": 300,
+        "derivations": 2,
+        "reactMs": 354.79999989271164,
+        "count": "301"
+      },
+      "heapBytes": 92901724
+    },
+    {
+      "round": 3,
+      "variant": "baseline",
+      "readyMs": 6833.559500000003,
+      "mount": {
+        "rows": 3000,
+        "nodes": 78207,
+        "root": 1254.5000000596046
+      },
+      "note": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 469.7000002861023
+      },
+      "selection": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 1978.8000002205372
+      },
+      "filter": {
+        "rows": 300,
+        "derivations": 2,
+        "reactMs": 789.7000001072884,
+        "count": "301"
+      },
+      "heapBytes": 74715532
+    },
+    {
+      "round": 3,
+      "variant": "optimized",
+      "readyMs": 2644.1215000000084,
+      "mount": {
+        "rows": 12,
+        "nodes": 531,
+        "root": 372
+      },
+      "note": {
+        "rows": 0,
+        "derivations": 0,
+        "reactMs": 13.799999982118607
+      },
+      "selection": {
+        "rows": 1,
+        "derivations": 0,
+        "reactMs": 12.900000035762787
+      },
+      "filter": {
+        "rows": 12,
+        "derivations": 1,
+        "reactMs": 43.099999994039536,
+        "count": "301"
+      },
+      "heapBytes": 6299764
+    },
+    {
+      "round": 4,
+      "variant": "optimized",
+      "readyMs": 1092.6150999999954,
+      "mount": {
+        "rows": 12,
+        "nodes": 531,
+        "root": 228.79999995231628
+      },
+      "note": {
+        "rows": 0,
+        "derivations": 0,
+        "reactMs": 5.199999988079071
+      },
+      "selection": {
+        "rows": 1,
+        "derivations": 0,
+        "reactMs": 8.300000011920929
+      },
+      "filter": {
+        "rows": 12,
+        "derivations": 1,
+        "reactMs": 21.099999964237213,
+        "count": "301"
+      },
+      "heapBytes": 6331596
+    },
+    {
+      "round": 4,
+      "variant": "baseline",
+      "readyMs": 12002.484199999977,
+      "mount": {
+        "rows": 3000,
+        "nodes": 78207,
+        "root": 1299.399999499321
+      },
+      "note": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 2251.1999996602535
+      },
+      "selection": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 1835.9999995231628
+      },
+      "filter": {
+        "rows": 300,
+        "derivations": 2,
+        "reactMs": 317.30000019073486,
+        "count": "301"
+      },
+      "heapBytes": 92830884
+    },
+    {
+      "round": 5,
+      "variant": "baseline",
+      "readyMs": 6729.315199999983,
+      "mount": {
+        "rows": 3000,
+        "nodes": 78207,
+        "root": 1281.9999998509884
+      },
+      "note": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 497.10000017285347
+      },
+      "selection": {
+        "rows": 3000,
+        "derivations": 2,
+        "reactMs": 2126.3000004589558
+      },
+      "filter": {
+        "rows": 300,
+        "derivations": 2,
+        "reactMs": 334.39999985694885,
+        "count": "301"
+      },
+      "heapBytes": 92908188
+    },
+    {
+      "round": 5,
+      "variant": "optimized",
+      "readyMs": 1305.7860000000219,
+      "mount": {
+        "rows": 12,
+        "nodes": 531,
+        "root": 253.19999992847443
+      },
+      "note": {
+        "rows": 0,
+        "derivations": 0,
+        "reactMs": 10.200000017881393
+      },
+      "selection": {
+        "rows": 1,
+        "derivations": 0,
+        "reactMs": 6.700000017881393
+      },
+      "filter": {
+        "rows": 12,
+        "derivations": 1,
+        "reactMs": 22.000000059604645,
+        "count": "301"
+      },
+      "heapBytes": 6248560
+    }
+  ],
+  "errors": []
+}

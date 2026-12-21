@@ -1,0 +1,65 @@
+{
+  "version": "13.9.1",
+  "samples": [
+    {
+      "variant": "baseline",
+      "run": 1,
+      "score": 55.00000000000001,
+      "fcpMs": 1696.7798,
+      "lcpMs": 1696.7798,
+      "tbtMs": 1954.0000000000002,
+      "cls": 0,
+      "speedIndexMs": 1696.7798
+    },
+    {
+      "variant": "optimized",
+      "run": 1,
+      "score": 100,
+      "fcpMs": 499.3252,
+      "lcpMs": 499.3252,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 499.3252
+    },
+    {
+      "variant": "optimized",
+      "run": 2,
+      "score": 100,
+      "fcpMs": 489.3605,
+      "lcpMs": 489.3605,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 489.3605
+    },
+    {
+      "variant": "baseline",
+      "run": 2,
+      "score": 61,
+      "fcpMs": 1376.0419499999998,
+      "lcpMs": 1376.0419499999998,
+      "tbtMs": 1775,
+      "cls": 0,
+      "speedIndexMs": 1376.0419499999998
+    },
+    {
+      "variant": "baseline",
+      "run": 3,
+      "score": 64,
+      "fcpMs": 1226.28605,
+      "lcpMs": 1226.28605,
+      "tbtMs": 1681,
+      "cls": 0,
+      "speedIndexMs": 1265.810193870046
+    },
+    {
+      "variant": "optimized",
+      "run": 3,
+      "score": 100,
+      "fcpMs": 497.0284,
+      "lcpMs": 497.0284,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 497.0284
+    }
+  ]
+}

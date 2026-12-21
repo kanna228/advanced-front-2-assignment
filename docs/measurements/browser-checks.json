@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "variant": "baseline",
+      "checks": [
+        "3000 records",
+        "keyword filter",
+        "status filter",
+        "combined collection filter",
+        "sort",
+        "scroll to last record",
+        "selection details",
+        "empty state",
+        "full CSV export: 600 records",
+        "analytics hash reload",
+        "assessment date"
+      ],
+      "initialJsRequests": [
+        "http://127.0.0.1:4175/assets/index-Ct2JmCEu.js"
+      ],
+      "requestsAfterAnalytics": [
+        "http://127.0.0.1:4175/assets/index-Ct2JmCEu.js"
+      ]
+    },
+    {
+      "variant": "optimized",
+      "checks": [
+        "3000 records",
+        "keyword filter",
+        "status filter",
+        "combined collection filter",
+        "sort",
+        "scroll to last record",
+        "selection details",
+        "empty state",
+        "full CSV export: 600 records",
+        "analytics hash reload",
+        "assessment date"
+      ],
+      "initialJsRequests": [
+        "http://127.0.0.1:4174/assets/index-SMbOX5_w.js"
+      ],
+      "requestsAfterAnalytics": [
+        "http://127.0.0.1:4174/assets/index-SMbOX5_w.js",
+        "http://127.0.0.1:4174/assets/AnalyticsPage-_b9ZI9KP.js"
+      ]
+    }
+  ],
+  "errors": [],
+  "mobile": "390x844, no document horizontal overflow"
+}
