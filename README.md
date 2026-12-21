@@ -1,5 +1,7 @@
 # Chronicle Studio Assignment 2
 
+Репозиторий: https://github.com/kanna228/advanced-front-2-assignment
+
 Performance Profiling and Optimization of a Data Intensive Frontend Application.
 
 Работа Абдиманапа Диаса, CSE-2602. Продолжение предметной области [Assignment 1](https://github.com/kanna228/advanced-front-1-assignment). Тема диссертации: **Development of a Lightweight Temporal Verification Method for Detecting Outdated Knowledge in Retrieval Augmented Generation Systems**.
