@@ -6,6 +6,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
+from docx.opc.constants import RELATIONSHIP_TYPE
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -66,6 +67,17 @@ field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');footer._p.appen
 def p(s):return doc.add_paragraph(s)
 def h(s):doc.add_heading(s,level=1)
 def h2(s):doc.add_heading(s,level=2)
+def repository_link():
+ url='https://github.com/kanna228/advanced-front-2-assignment'
+ paragraph=doc.add_paragraph('Код и материалы работы  ')
+ relationship=paragraph.part.relate_to(url,RELATIONSHIP_TYPE.HYPERLINK,is_external=True)
+ hyperlink=OxmlElement('w:hyperlink');hyperlink.set(qn('r:id'),relationship)
+ run=OxmlElement('w:r');properties=OxmlElement('w:rPr')
+ color=OxmlElement('w:color');color.set(qn('w:val'),'000000');properties.append(color)
+ size=OxmlElement('w:sz');size.set(qn('w:val'),'18');properties.append(size)
+ underline=OxmlElement('w:u');underline.set(qn('w:val'),'single');properties.append(underline)
+ run.append(properties);text=OxmlElement('w:t');text.text=url;run.append(text);hyperlink.append(run);paragraph._p.append(hyperlink)
+ for item in paragraph.runs:item.font.size=Pt(9)
 def page():doc.add_page_break()
 def pic(name,width=16):
  path=shots/name
@@ -103,6 +115,7 @@ def table(headers,rows,widths=None):
 p('ASTANA IT UNIVERSITY\nAdvanced Frontend Development · CSE-2602')
 doc.add_paragraph('Performance Profiling and Optimization of Chronicle Studio',style='Title')
 p('Технический отчёт по Assignment 2\nАбдиманап Диас · Астана · 2026')
+repository_link()
 h('1 Цель и исследовательский контекст')
 p('В работе исследована производительность интерфейса Chronicle Studio для 3 000 источников знаний. Сохранены исходная и оптимизированная версии с одинаковыми данными и функциями. В оптимизированной версии уменьшен объём DOM, исключена повторная обработка массива при независимых обновлениях интерфейса и отложена загрузка аналитики. Результаты подтверждены повторными измерениями React Profiler, Chrome и Lighthouse.')
 p('Предметная область продолжает Assignment 1 и тему диссертации Development of a Lightweight Temporal Verification Method for Detecting Outdated Knowledge in Retrieval Augmented Generation Systems. Источник, подходящий по содержанию вопроса, может иметь истёкший срок действия или заменённую редакцию. Исследователю нужен быстрый каталог, где можно найти такой источник, посмотреть причину статуса и оценить состояние базы на выбранную дату.')

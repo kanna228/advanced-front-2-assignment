@@ -9,14 +9,21 @@ export interface RowProps {
   source: AssessedSource;
   selected: boolean;
   onSelect: (id: number) => void;
+  rowIndex: number;
 }
-export function SourceRow({ source: s, selected, onSelect }: RowProps) {
+export function SourceRow({
+  source: s,
+  selected,
+  onSelect,
+  rowIndex,
+}: RowProps) {
   /* Diagnostic counter; never drives state. */
   // eslint-disable-next-line react-hooks/immutability
   metrics.rowRenders++;
   return (
     <div
       role="row"
+      aria-rowindex={rowIndex}
       className={`source-row ${selected ? "selected" : ""}`}
       data-row-id={s.id}
     >

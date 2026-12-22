@@ -5,3 +5,4 @@ dist/
 work/
 *.cpuprofile
 docs/measurements/*-chrome-trace.json
+docs/measurements/rendering-partial.json

@@ -1,15 +1,15 @@
 {
   "baseline": {
-    "initialJsRawBytes": 743863,
-    "initialJsGzipBytes": 220753,
+    "initialJsRawBytes": 744284,
+    "initialJsGzipBytes": 220884,
     "initialFiles": [
-      "assets/index-Ct2JmCEu.js"
+      "assets/index-ZnlPxYwf.js"
     ],
     "chunks": [
       {
         "key": "index.html",
-        "file": "assets/index-Ct2JmCEu.js",
-        "bytes": 743863,
+        "file": "assets/index-ZnlPxYwf.js",
+        "bytes": 744284,
         "isEntry": true,
         "isDynamicEntry": false,
         "imports": [],
@@ -18,16 +18,16 @@
     ]
   },
   "optimized": {
-    "initialJsRawBytes": 291382,
-    "initialJsGzipBytes": 90827,
+    "initialJsRawBytes": 291786,
+    "initialJsGzipBytes": 90956,
     "initialFiles": [
-      "assets/index-SMbOX5_w.js"
+      "assets/index-e30rjAcx.js"
     ],
     "chunks": [
       {
         "key": "index.html",
-        "file": "assets/index-SMbOX5_w.js",
-        "bytes": 291382,
+        "file": "assets/index-e30rjAcx.js",
+        "bytes": 291786,
         "isEntry": true,
         "isDynamicEntry": false,
         "imports": [],
@@ -37,7 +37,7 @@
       },
       {
         "key": "src/features/analytics/ui/AnalyticsPage.tsx",
-        "file": "assets/AnalyticsPage-_b9ZI9KP.js",
+        "file": "assets/AnalyticsPage-DDytBSGT.js",
         "bytes": 452327,
         "isEntry": false,
         "isDynamicEntry": true,

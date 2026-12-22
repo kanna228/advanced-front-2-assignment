@@ -120,7 +120,10 @@ export function AppShell({
                   aria-label="Assessment date"
                   type="date"
                   value={asOf}
-                  onChange={(e) => onAsOf(e.target.value)}
+                  required
+                  onChange={(e) => {
+                    if (e.target.value) onAsOf(e.target.value);
+                  }}
                 />
               </label>
             </div>

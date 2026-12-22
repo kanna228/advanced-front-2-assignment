@@ -10,16 +10,19 @@
         "sort",
         "scroll to last record",
         "selection details",
+        "native modal focus, Escape and return focus",
+        "logical row indices after virtual scrolling",
         "empty state",
         "full CSV export: 600 records",
         "analytics hash reload",
-        "assessment date"
+        "future assessment date totals: 3000/1500/900/600",
+        "empty date rejected, totals preserved"
       ],
       "initialJsRequests": [
-        "http://127.0.0.1:4175/assets/index-Ct2JmCEu.js"
+        "http://127.0.0.1:4175/assets/index-ZnlPxYwf.js"
       ],
       "requestsAfterAnalytics": [
-        "http://127.0.0.1:4175/assets/index-Ct2JmCEu.js"
+        "http://127.0.0.1:4175/assets/index-ZnlPxYwf.js"
       ]
     },
     {
@@ -32,17 +35,20 @@
         "sort",
         "scroll to last record",
         "selection details",
+        "native modal focus, Escape and return focus",
+        "logical row indices after virtual scrolling",
         "empty state",
         "full CSV export: 600 records",
         "analytics hash reload",
-        "assessment date"
+        "future assessment date totals: 3000/1500/900/600",
+        "empty date rejected, totals preserved"
       ],
       "initialJsRequests": [
-        "http://127.0.0.1:4174/assets/index-SMbOX5_w.js"
+        "http://127.0.0.1:4174/assets/index-e30rjAcx.js"
       ],
       "requestsAfterAnalytics": [
-        "http://127.0.0.1:4174/assets/index-SMbOX5_w.js",
-        "http://127.0.0.1:4174/assets/AnalyticsPage-_b9ZI9KP.js"
+        "http://127.0.0.1:4174/assets/index-e30rjAcx.js",
+        "http://127.0.0.1:4174/assets/AnalyticsPage-DDytBSGT.js"
       ]
     }
   ],

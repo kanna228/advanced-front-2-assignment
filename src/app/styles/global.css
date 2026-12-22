@@ -733,6 +733,11 @@ footer > span:first-child {
   font-size: 8px;
 }
 .detail-panel {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  color: inherit;
   position: fixed;
   right: 0;
   top: 0;
@@ -744,6 +749,9 @@ footer > span:first-child {
   z-index: 10;
   padding: 60px 32px;
   overflow: auto;
+}
+.detail-panel::backdrop {
+  background: #18231533;
 }
 .close-detail {
   position: absolute;

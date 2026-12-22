@@ -9,7 +9,7 @@ interface Props {
 }
 export function GridHeader() {
   return (
-    <div role="row" className="grid-header">
+    <div role="row" aria-rowindex={1} className="grid-header">
       <span role="columnheader">Source name</span>
       <span role="columnheader">Collection</span>
       <span role="columnheader">Temporal status</span>
@@ -23,10 +23,11 @@ export function BaselineGrid({ rows, selected, onSelect }: Props) {
   return (
     <div className="grid-scroll" data-testid="grid-scroll">
       <div role="rowgroup">
-        {rows.map((s) => (
+        {rows.map((s, index) => (
           <SourceRow
             key={s.id}
             source={s}
+            rowIndex={index + 2}
             selected={selected === s.id}
             onSelect={(id) => onSelect(id)}
           />
@@ -67,7 +68,6 @@ export const VirtualGrid = memo(function VirtualGrid({
           <div
             key={item.key}
             role="presentation"
-            aria-rowindex={item.index + 2}
             style={{
               position: "absolute",
               top: 0,
@@ -79,6 +79,7 @@ export const VirtualGrid = memo(function VirtualGrid({
           >
             <MemoSourceRow
               source={rows[item.index]}
+              rowIndex={item.index + 2}
               selected={selected === rows[item.index].id}
               onSelect={onSelect}
             />

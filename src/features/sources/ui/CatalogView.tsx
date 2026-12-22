@@ -14,6 +14,7 @@ import type { AssessedSource, Status } from "@/entities/source/model/types";
 import { statusLabels } from "@/entities/source/model/types";
 import type { Sort } from "../lib/derive";
 import { GridHeader } from "./SourceGrid";
+import { SourceDetails } from "./SourceDetails";
 interface Props {
   rows: AssessedSource[];
   counts: Record<Status, number>;
@@ -221,47 +222,7 @@ export function CatalogView({
           </span>
         </div>
       </section>
-      {selected && (
-        <aside
-          className="detail-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Source details"
-        >
-          <button
-            className="close-detail"
-            onClick={onClose}
-            aria-label="Close source details"
-          >
-            <X />
-          </button>
-          <p className="eyebrow">SOURCE DETAILS</p>
-          <h2>{selected.title}</h2>
-          <span className={`status ${selected.status}`}>
-            <i />
-            {statusLabels[selected.status]}
-          </span>
-          <p>{selected.text}</p>
-          <dl>
-            <dt>Collection</dt>
-            <dd>{selected.category}</dd>
-            <dt>Owner</dt>
-            <dd>{selected.owner}</dd>
-            <dt>Valid from</dt>
-            <dd>{selected.validFrom}</dd>
-            <dt>Valid until</dt>
-            <dd>{selected.validUntil ?? "Open ended"}</dd>
-            <dt>Last reviewed</dt>
-            <dd>{selected.reviewedAt ?? "Not reviewed"}</dd>
-          </dl>
-          <h3>Assessment reason</h3>
-          <p>{selected.reason}</p>
-          <p className="limitation">
-            This checks metadata. It does not establish the factual truth of the
-            source.
-          </p>
-        </aside>
-      )}
+      {selected && <SourceDetails source={selected} onClose={onClose} />}
     </>
   );
 }

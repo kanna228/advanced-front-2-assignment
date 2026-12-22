@@ -34,6 +34,10 @@ for (const variant of ["baseline", "optimized"]) {
     await page.locator("[data-row-id]").count(),
     variant === "baseline" ? 3000 : 12,
   );
+  assert.equal(
+    await page.locator("[data-row-id]").first().getAttribute("aria-rowindex"),
+    "2",
+  );
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
     path: `docs/screenshots/${variant}-catalog.png`,
@@ -70,6 +74,10 @@ for (const variant of ["baseline", "optimized"]) {
     await page.locator("[data-row-id]").last().getAttribute("data-row-id"),
     "1",
   );
+  assert.equal(
+    await page.locator("[data-row-id]").last().getAttribute("aria-rowindex"),
+    "3001",
+  );
   await page.getByLabel("Sort sources").selectOption("oldest");
   await page
     .locator("[data-testid=grid-scroll]")
@@ -77,7 +85,40 @@ for (const variant of ["baseline", "optimized"]) {
   await page.waitForTimeout(100);
   await page.locator("[data-row-id] .check").first().click();
   await page.getByRole("dialog").waitFor();
+  assert.equal(
+    await page
+      .locator("dialog")
+      .evaluate(
+        (el) => el.matches(":modal") && el.contains(document.activeElement),
+      ),
+    true,
+  );
+  await page.locator("#research-note").evaluate((el) => el.focus());
+  assert.equal(
+    await page
+      .locator("dialog")
+      .evaluate((el) => el.contains(document.activeElement)),
+    true,
+  );
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "detached" });
+  assert.equal(
+    await page
+      .locator("[data-row-id] .check")
+      .first()
+      .evaluate((el) => el === document.activeElement),
+    true,
+  );
+  await page.locator("[data-row-id] .check").first().click();
+  await page.getByRole("dialog").waitFor();
   await page.getByLabel("Close source details").click();
+  assert.equal(
+    await page
+      .locator("[data-row-id] .check")
+      .first()
+      .evaluate((el) => el === document.activeElement),
+    true,
+  );
   await page.getByLabel("Search sources", { exact: true }).fill("zz-no-match");
   assert.equal(
     await page.getByText("No matching sources", { exact: true }).count(),
@@ -117,7 +158,21 @@ for (const variant of ["baseline", "optimized"]) {
     .getByRole("button", { name: "Knowledge base", exact: false })
     .click();
   await page.getByLabel("Assessment date").fill("2027-01-02");
-  await page.waitForTimeout(100);
+  const summary = () =>
+    page
+      .locator(".stats article strong")
+      .evaluateAll((nodes) =>
+        nodes.map((el) =>
+          Number(el.childNodes[0].textContent.replace(/\D/g, "")),
+        ),
+      );
+  assert.deepEqual(await summary(), [3000, 1500, 900, 600]);
+  await page.getByLabel("Assessment date").fill("");
+  assert.equal(
+    await page.getByLabel("Assessment date").inputValue(),
+    "2027-01-02",
+  );
+  assert.deepEqual(await summary(), [3000, 1500, 900, 600]);
   results.push({
     variant,
     checks: [
@@ -128,10 +183,13 @@ for (const variant of ["baseline", "optimized"]) {
       "sort",
       "scroll to last record",
       "selection details",
+      "native modal focus, Escape and return focus",
+      "logical row indices after virtual scrolling",
       "empty state",
       "full CSV export: 600 records",
       "analytics hash reload",
-      "assessment date",
+      "future assessment date totals: 3000/1500/900/600",
+      "empty date rejected, totals preserved",
     ],
     initialJsRequests: before,
     requestsAfterAnalytics: after,
